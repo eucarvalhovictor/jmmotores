@@ -1,0 +1,371 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import BrandMarquee from '../components/BrandMarquee.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faq from '../components/Faq.astro';
+import { ADDRESS_LINE, CONTACT, MAPS_URL, MESSAGES, waLink } from '../config';
+import { SERVICES } from '../data/services';
+
+const description =
+  'Rebobinamento e manutenção preventiva e corretiva de motores elétricos e motobombas em Marília/SP. Peça orçamento pelo telefone ou WhatsApp.';
+
+const structure = [
+  { icon: 'flame', title: 'Estufa automatizada', text: 'Temperatura controlada na secagem dos enrolamentos impregnados.' },
+  { icon: 'droplet', title: 'Impregnação por imersão', text: 'Proteção do enrolamento contra umidade, poeira e vibração.' },
+  { icon: 'spray', title: 'Cabine de pintura', text: 'Acabamento e proteção da carcaça após a recuperação mecânica.' },
+  { icon: 'ruler', title: 'Medição calibrada RBC', text: 'Instrumentos com calibragem RBC nas medições elétricas.' },
+  { icon: 'gear', title: 'Peças originais', text: 'Recuperação e reposição mecânica com partes e peças originais.' },
+  { icon: 'report', title: 'Relatório técnico fotográfico', text: 'Registro fotográfico de cada etapa, entregue com o equipamento.' },
+];
+
+const homeFaq = [
+  {
+    q: 'Meu motor queimou. O que devo fazer?',
+    a: 'Envie os dados do motor (placa, potência em CV e sintomas) pelo WhatsApp ou pelo formulário desta página. A JM executa rebobinagem multimarcas, com materiais isolantes e cabos iguais ou acima das especificações de temperatura.',
+  },
+  {
+    q: 'Como funciona o pedido de orçamento pelo site?',
+    a: 'Preencha o formulário rápido ou chame no WhatsApp. Com os dados do equipamento e a descrição do problema, a JM orienta os próximos passos.',
+  },
+  {
+    q: 'Vocês atendem a minha cidade?',
+    a: 'A JM fica em Marília/SP (Av. República, 3736). Para atendimento em outra cidade, consulte pelo WhatsApp ou telefone (14) 3316-5302.',
+  },
+  {
+    q: 'O que é a manutenção preventiva da JM?',
+    a: 'Manutenção preventiva e corretiva em motores elétricos e motobombas, realizada conforme as especificações técnicas dos fabricantes, com peças originais e medição calibrada RBC.',
+  },
+  {
+    q: 'Vocês fazem contrato de manutenção?',
+    a: 'Sim. A JM atua com contrato de manutenção programada preventiva e corretiva de motores elétricos. Veja como funciona em /planos-de-manutencao.',
+  },
+  {
+    q: 'A JM trabalha com quadros de comando e proteção?',
+    a: 'Sim. Quadros de comandos de proteção fazem parte da atuação da empresa, junto da manutenção de motores elétricos e equipamentos motobombas.',
+  },
+];
+
+---
+
+<BaseLayout title="JM Motores Elétricos — Rebobinamento e Manutenção em Marília/SP" description={description} path="/" localBusiness faqJsonLd={homeFaq}>
+  <!-- ============ HERO ============ -->
+  <!-- Hero ≥1280px: altura proporcional ao banner (2048×768) — preenche sem cortar nem distorcer -->
+  <section class="tech-bg on-dark relative overflow-hidden xl:aspect-[2048/768]" aria-labelledby="hero-title">
+    <!-- Banner desktop: somente ≥1024px; no mobile vale o fundo grafite -->
+    <div class="absolute inset-0 hidden lg:block" aria-hidden="true">
+      <img
+        src="/banner-desktop.webp"
+        width="2048"
+        height="768"
+        alt=""
+        fetchpriority="high"
+        class="h-full w-full object-cover object-right"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-grafite-900/70 via-grafite-900/35 to-transparent"></div>
+    </div>
+    <div class="container-x relative py-16 lg:py-28 xl:py-0 xl:absolute xl:inset-x-0 xl:top-0 xl:h-full xl:flex xl:items-center">
+      <div class="max-w-2xl" data-reveal>
+        <h1 id="hero-title" class="fs-hero">
+          Sua linha não pode parar.<br />
+          <span class="text-cobre-claro">Seus motores também não.</span>
+        </h1>
+        <p class="mt-6 xl:mt-4 text-lg text-aco-200 max-w-xl">
+          Rebobinamento, manutenção preventiva, troca de rolamentos e selos mecânicos para
+          motores e motobombas industriais, com relatório técnico fotográfico.
+        </p>
+        <div class="mt-8 xl:mt-4 flex flex-wrap gap-3">
+          <a href={waLink(MESSAGES.geral)} target="_blank" rel="noopener" class="btn btn-whatsapp btn-grow">
+            <Icon name="whatsapp" size={20} /> Pedir orçamento no WhatsApp
+          </a>
+          <a href="#servicos" class="btn btn-outline-light btn-grow">
+            Conhecer os serviços <Icon name="arrowRight" size={18} />
+          </a>
+        </div>
+        <dl class="hidden lg:grid xl:hidden 2xl:grid grid-cols-2 gap-3 mt-10 xl:mt-4 max-w-md text-center">
+          <div class="bg-grafite-900/50 border border-white/15 rounded-md py-3 backdrop-blur-sm">
+            <dt class="text-[12px] uppercase tracking-widest text-aco-200">Fundação</dt>
+            <dd class="mono text-white mt-1">09/2012</dd>
+          </div>
+          <div class="bg-grafite-900/50 border border-white/15 rounded-md py-3 backdrop-blur-sm">
+            <dt class="text-[12px] uppercase tracking-widest text-aco-200">Sede</dt>
+            <dd class="mono text-white mt-1">Marília/SP</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A DOR ============ -->
+  <section class="section bg-white" aria-labelledby="dor-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12 items-center">
+      <div data-reveal>
+        <h2 id="dor-title" class="fs-h2">O que uma parada não programada custa?</h2>
+        <p class="mt-5 text-texto-suave">
+          Quando um motor para sem aviso, a linha para junto: produção perdida, retrabalho,
+          entrega atrasada e equipe ociosa esperando o reparo. E o reparo de emergência
+          costuma ser maior — porque o defeito pequeno ignorado virou dano em rolamento,
+          enrolamento ou acoplamento.
+        </p>
+        <p class="mt-4 text-texto-suave">
+          A manutenção preventiva inverte essa lógica: inspeções programadas detectam o
+          problema quando ele ainda é pequeno, e a intervenção acontece no horário
+          combinado — não no meio do turno.
+        </p>
+        <a href="/planos-de-manutencao" class="btn btn-primary mt-7">
+          Ver planos de manutenção <Icon name="arrowRight" size={18} />
+        </a>
+      </div>
+      <ul class="space-y-4" data-reveal>
+        {[
+          { icon: 'alert', title: 'Linha parada', text: 'Um único motor travado pode parar o processo inteiro a jusante.' },
+          { icon: 'clock', title: 'Retrabalho e atraso', text: 'Produto represado, prazo estourado e custo de hora extra para compensar.' },
+          { icon: 'bolt', title: 'Dano que cresce', text: 'Rolamento gasto vira eixo danificado; enrolamento superaquecido vira queima.' },
+        ].map((item) => (
+          <li class="card p-5 flex gap-4 items-start">
+            <span class="grid place-items-center w-12 h-12 rounded-md bg-grafite-700 text-cobre-claro shrink-0" aria-hidden="true">
+              <Icon name={item.icon} size={24} />
+            </span>
+            <span>
+              <span class="block font-semibold text-grafite-900">{item.title}</span>
+              <span class="block text-texto-suave text-[15px] mt-1">{item.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BrandMarquee />
+
+  <!-- ============ SERVIÇOS ============ -->
+  <section id="servicos" class="section bg-aco-50" aria-labelledby="servicos-title">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b-2 border-grafite-900 pb-6" data-reveal>
+        <h2 id="servicos-title" class="fs-h2">Nossos serviços</h2>
+      </div>
+
+      <article class="card mt-10 p-7 lg:p-8 grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center" data-reveal>
+        <span class="grid h-16 w-16 place-items-center rounded-md bg-azul-industrial text-white" aria-hidden="true">
+          <Icon name={SERVICES[0].icon} size={34} />
+        </span>
+        <div class="min-w-0">
+          <h3 class="fs-h3">{SERVICES[0].name}</h3>
+          <p class="mt-2 max-w-2xl text-texto-suave">{SERVICES[0].benefit}</p>
+          <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-texto-suave">
+            {SERVICES[0].topics.map((t) => (
+              <li class="flex items-center gap-1.5">
+                <Icon name="check" size={15} class="shrink-0 text-cobre" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex gap-2.5 lg:w-52 lg:flex-col">
+          <a href={`/servicos/${SERVICES[0].slug}`} class="btn btn-outline btn-sm flex-1 whitespace-nowrap">
+            Ver detalhes <Icon name="arrowRight" size={16} />
+          </a>
+          <a href={waLink(SERVICES[0].waMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm flex-1 whitespace-nowrap">
+            <Icon name="whatsapp" size={17} /> Pedir orçamento
+          </a>
+        </div>
+      </article>
+
+      <div class="grid gap-5 md:grid-cols-3 mt-5">
+        {
+          SERVICES.slice(1).map((service) => (
+            <article class="card p-6 flex flex-col" data-reveal>
+              <span class="grid h-12 w-12 place-items-center rounded-md bg-azul-industrial text-white" aria-hidden="true">
+                <Icon name={service.icon} size={26} />
+              </span>
+              <h3 class="fs-h3 mt-4" style="font-size:1.375rem">{service.name}</h3>
+              <p class="mt-2 text-[15px] text-texto-suave">{service.benefit}</p>
+              <ul class="mt-4 space-y-2 text-sm text-texto-suave">
+                {service.topics.map((t) => (
+                  <li class="flex gap-1.5">
+                    <Icon name="check" size={15} class="mt-0.5 shrink-0 text-cobre" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-auto flex flex-col gap-2.5 pt-6">
+                <a href={`/servicos/${service.slug}`} class="btn btn-outline btn-sm w-full">
+                  Ver detalhes <Icon name="arrowRight" size={16} />
+                </a>
+                <a href={waLink(service.waMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm w-full">
+                  <Icon name="whatsapp" size={17} /> Pedir orçamento
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTRATO DE MANUTENÇÃO (resumo) ============ -->
+  <section class="section tech-bg-blue on-dark" aria-labelledby="planos-title">
+    <div class="container-x grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+      <div data-reveal>
+        <h2 id="planos-title" class="fs-h2">Contrato de manutenção programada</h2>
+        <p class="mt-4 text-aco-200">
+          A JM atua com contrato de manutenção programada preventiva e corretiva de motores
+          elétricos — executada conforme as especificações técnicas dos fabricantes, com peças
+          de reposição originais e relatórios técnicos.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={waLink(MESSAGES.contrato)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <Icon name="whatsapp" size={19} /> Falar sobre o contrato
+          </a>
+          <a href="/planos-de-manutencao" class="btn btn-outline-light">
+            Como funciona <Icon name="arrowRight" size={18} />
+          </a>
+        </div>
+      </div>
+      <img
+        src="/fotos/servicos-5.webp"
+        alt="Motor elétrico recuperado sobre a bancada da oficina da JM Motores"
+        width="800"
+        height="600"
+        loading="lazy"
+        class="w-full rounded-lg shadow-card-hover"
+        data-reveal
+      />
+    </div>
+  </section>
+
+  <!-- ============ ESTRUTURA E QUALIDADE ============ -->
+  <section class="section bg-aco-100" aria-labelledby="estrutura-title">
+    <div class="container-x">
+      <div class="grid lg:grid-cols-[1fr_1.2fr] gap-12">
+        <div data-reveal>
+          <h2 id="estrutura-title" class="fs-h2">Processo controlado, medição calibrada</h2>
+          <p class="mt-5 text-texto-suave">
+            Os serviços seguem as especificações técnicas dos fabricantes, com peças de
+            reposição originais, instrumentos de medição com calibragem RBC e Sistema de
+            Gestão Integrada aplicado a todos os processos de manutenção.
+          </p>
+          <img
+            src="/fotos/empresa.webp"
+            alt="Estoque de motores e peças nas prateleiras da oficina da JM Motores, em Marília/SP"
+            width="800"
+            height="614"
+            loading="lazy"
+            class="mt-8 w-full rounded-lg shadow-card"
+          />
+        </div>
+        <ul class="grid sm:grid-cols-2 gap-5 content-start" data-reveal>
+          {structure.map((item) => (
+            <li class="card p-6">
+              <span class="grid place-items-center w-12 h-12 rounded-md bg-azul-industrial text-white" aria-hidden="true">
+                <Icon name={item.icon} size={24} />
+              </span>
+              <h3 class="fs-h3 mt-4" style="font-size:1.25rem">{item.title}</h3>
+              <p class="mt-2 text-[15px] text-texto-suave">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EQUIPAMENTOS + CLIENTES ============ -->
+  <section class="section bg-white" aria-labelledby="equipamentos-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12">
+      <div data-reveal>
+        <h2 id="equipamentos-title" class="fs-h2">Motores e bombas da sua planta</h2>
+        <ul class="mt-6 space-y-3.5">
+          {[
+            ['motor', 'Motores elétricos', 'Rebobinagem multimarcas e manutenção preventiva e corretiva.'],
+            ['droplet', 'Motobombas', 'Manutenção preventiva e corretiva em motobombas.'],
+            ['gear', 'Quadros de comando e proteção', 'Comercialização de quadros de comandos de proteção.'],
+            ['factory', 'Comercialização', 'Motores elétricos e equipamentos motobombas.'],
+          ].map(([icon, title, text]) => (
+            <li class="flex gap-4">
+              <span class="grid place-items-center w-11 h-11 rounded-md bg-aco-100 border border-aco-200 text-azul-industrial shrink-0" aria-hidden="true">
+                <Icon name={icon} size={22} />
+              </span>
+              <span>
+                <span class="block font-semibold text-grafite-900">{title}</span>
+                <span class="block text-texto-suave text-[15px]">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="tech-bg on-dark rounded-lg p-8 lg:p-10 self-start" data-reveal>
+        <h2 class="fs-h2" style="font-size:2rem">Assistência técnica especializada</h2>
+        <p class="mt-4 text-aco-200">
+          Certificação WEG e assistência técnica nas marcas <strong class="text-white">Hercules</strong>,
+          <strong class="text-white"> Voges</strong>, <strong class="text-white">Nova</strong> e
+          <strong class="text-white"> WEG</strong> — com peças de reposição originais e medição calibrada RBC.
+        </p>
+        <p class="mt-4 text-aco-200">
+          Fundada em 09/2012, em Marília/SP, com diretor técnico atuando no mercado de motores
+          elétricos desde 2002.
+        </p>
+        <a href={waLink(MESSAGES.consultaCidade)} target="_blank" rel="noopener" class="btn btn-whatsapp mt-7">
+          <Icon name="whatsapp" size={19} /> Consultar atendimento
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORÇAMENTO + MAPA DA EMPRESA ============ -->
+  <section class="section bg-aco-100" aria-labelledby="orcamento-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12 items-start">
+      <div data-reveal>
+        <h2 id="orcamento-title" class="fs-h2">Peça um orçamento em menos de 1 minuto</h2>
+        <p class="mt-4 text-texto-suave">
+          Conte o que aconteceu com o equipamento. A mensagem chega pronta no nosso
+          WhatsApp — e a resposta volta pelo mesmo canal.
+        </p>
+        <QuoteForm idPrefix="home" />
+      </div>
+
+      <div data-reveal>
+        <h2 class="fs-h2">Onde fica a JM</h2>
+        <ul class="mt-5 space-y-3 text-[15px]">
+          <li class="flex gap-2.5">
+            <Icon name="mapPin" size={19} class="mt-0.5 shrink-0 text-cobre" />
+            <span>{ADDRESS_LINE}</span>
+          </li>
+          <li class="flex gap-2.5 items-center">
+            <Icon name="phone" size={19} class="shrink-0 text-cobre" />
+            <a class="mono font-medium hover:text-cobre" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+          </li>
+          <li class="flex gap-2.5 items-center">
+            <Icon name="mail" size={19} class="shrink-0 text-cobre" />
+            <a class="hover:text-cobre break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </li>
+        </ul>
+        <iframe
+          src={`https://www.google.com/maps?q=${encodeURIComponent(`JM Motores Elétricos, ${ADDRESS_LINE}`)}&output=embed`}
+          title="Mapa — JM Motores Elétricos, Av. República, 3736, Marília/SP"
+          width="600"
+          height="320"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          class="mt-6 h-[320px] w-full rounded-lg border border-aco-200 shadow-card"
+        ></iframe>
+        <p class="mt-4">
+          <a href={MAPS_URL} target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            <Icon name="mapPin" size={17} /> Como chegar
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ (última seção antes do rodapé) ============ -->
+  <section class="section tech-bg on-dark" aria-labelledby="faq-title">
+    <div class="container-x max-w-3xl">
+      <h2 id="faq-title" class="fs-h2 text-center" data-reveal>Perguntas frequentes</h2>
+      <div class="mt-10">
+        <Faq items={homeFaq} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

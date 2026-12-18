@@ -1,0 +1,88 @@
+---
+import { ADDRESS_LINE, CONTACT, MAPS_URL } from '../config';
+import Icon from './Icon.astro';
+
+/**
+ * Mapa esquemático (não cartográfico) da região ao redor de Marília,
+ * com a sede da JM destacada. Sem raio de atendimento: o site atual
+ * não divulga área de cobertura — a consulta é feita no atendimento.
+ */
+const mainCities = [
+  { name: 'Bauru', x: 118, y: 62 },
+  { name: 'Lins', x: 252, y: 66 },
+  { name: 'Tupã', x: 92, y: 168 },
+  { name: 'Garça', x: 316, y: 150 },
+  { name: 'Assis', x: 102, y: 272 },
+  { name: 'Pompéia', x: 200, y: 110 },
+  { name: 'Cândido Mota', x: 168, y: 250 },
+];
+const CX = 260;
+const CY = 180;
+---
+
+<div class="grid lg:grid-cols-[1.15fr_1fr] gap-10 items-start">
+  <figure data-reveal>
+    <svg
+      viewBox="0 0 520 360"
+      role="img"
+      aria-label="Mapa esquemático da região de Marília/SP, com a sede da JM Motores destacada no centro e cidades vizinhas como Bauru, Lins, Tupã, Garça e Assis ao redor."
+      class="w-full h-auto rounded-lg bg-white border border-aco-200 shadow-card"
+    >
+      <defs>
+        <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+          <path d="M26 0H0v26" fill="none" stroke="#eef1f4" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="520" height="360" fill="url(#grid)" />
+
+      {
+        mainCities.map((c) => (
+          <g>
+            <circle cx={c.x} cy={c.y} r="5" fill="#0e3c66" stroke="#fff" stroke-width="2" />
+            <text x={c.x + 10} y={c.y + 4} font-size="13" font-weight="600" fill="#1b232c">
+              {c.name}
+            </text>
+          </g>
+        ))
+      }
+
+      <circle cx={CX} cy={CY} r="10" fill="var(--cobre)" stroke="#fff" stroke-width="3" />
+      <circle cx={CX} cy={CY} r="20" fill="none" stroke="var(--cobre)" stroke-width="1.5" opacity="0.55" />
+      <text x={CX + 16} y={CY + 4} font-size="15" font-weight="700" fill="#11161c">
+        Marília
+      </text>
+      <text x={CX + 16} y={CY + 22} font-size="11" fill="#4a5764">
+        sede da JM
+      </text>
+
+      <text x="18" y="342" font-size="11" fill="#9aa7b4">
+        Mapa esquemático — posições aproximadas, sem escala cartográfica.
+      </text>
+    </svg>
+    <figcaption class="mt-3 text-sm text-texto-suave">
+      A JM fica em Marília/SP. Para atendimento em outra cidade, consulte pelo WhatsApp ou telefone.
+    </figcaption>
+  </figure>
+
+  <div data-reveal>
+    <h3 class="fs-h3">Visite a JM</h3>
+    <p class="mt-3 text-texto-suave">
+      Faça-nos uma visita e conheça nossas instalações — estamos sempre à sua disposição.
+    </p>
+    <p class="mt-4 flex items-start gap-2.5 text-texto-suave">
+      <Icon name="mapPin" size={20} class="mt-0.5 shrink-0 text-cobre" />
+      <span>
+        {ADDRESS_LINE}<br />
+        <a class="font-medium text-azul-industrial hover:underline" href={MAPS_URL} target="_blank" rel="noopener">
+          Como chegar
+        </a>
+      </span>
+    </p>
+    <p class="mt-3 flex items-center gap-2.5 text-texto-suave">
+      <Icon name="phone" size={20} class="shrink-0 text-cobre" />
+      <a class="mono font-medium text-azul-industrial hover:underline" href={CONTACT.phoneHref}>
+        {CONTACT.phoneDisplay}
+      </a>
+    </p>
+  </div>
+</div>

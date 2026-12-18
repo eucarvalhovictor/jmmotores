@@ -1,0 +1,77 @@
+---
+import { ADDRESS_LINE, CONTACT, MAPS_URL, SITE } from '../config';
+import { SERVICES } from '../data/services';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-white text-texto-suave border-t border-aco-200">
+  <div class="container-x py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div>
+      <a href="/" class="inline-flex items-center" aria-label="JM Motores Elétricos — início">
+        <img
+          src="/logo.png"
+          alt="JM Motores Elétricos"
+          width="222"
+          height="87"
+          loading="lazy"
+          class="h-12 w-auto"
+        />
+      </a>
+      <p class="mt-4 text-sm max-w-sm">
+        Rebobinamento e manutenção preventiva e corretiva de motores elétricos
+        e motobombas — com relatório técnico fotográfico.
+      </p>
+    </div>
+
+    <nav aria-label="Serviços">
+      <h2 class="font-display text-grafite-900 text-lg font-semibold">Serviços</h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {SERVICES.map((s) => (
+          <li><a class="hover:text-cobre" href={`/servicos/${s.slug}`}>{s.name}</a></li>
+        ))}
+        <li><a class="hover:text-cobre" href="/planos-de-manutencao">Planos de Manutenção</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Institucional">
+      <h2 class="font-display text-grafite-900 text-lg font-semibold">A empresa</h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a class="hover:text-cobre" href="/sobre">Sobre a JM</a></li>
+        <li><a class="hover:text-cobre" href="/area-de-atendimento">Área de atendimento</a></li>
+        <li><a class="hover:text-cobre" href="/contato">Contato e orçamento</a></li>
+        <li><a class="hover:text-cobre" href="/">Início</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-display text-grafite-900 text-lg font-semibold">Contato</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li class="flex gap-2.5">
+          <Icon name="mapPin" size={18} class="text-cobre shrink-0 mt-0.5" />
+          <span>
+            {ADDRESS_LINE}<br />
+            <a class="text-cobre hover:underline" href={MAPS_URL} target="_blank" rel="noopener">
+              Como chegar
+            </a>
+          </span>
+        </li>
+        <li class="flex gap-2.5 items-center">
+          <Icon name="phone" size={18} class="text-cobre shrink-0" />
+          <a class="mono hover:text-cobre" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+        </li>
+        <li class="flex gap-2.5 items-center">
+          <Icon name="mail" size={18} class="text-cobre shrink-0" />
+          <a class="hover:text-cobre break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-aco-200">
+    <div class="container-x py-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-texto-suave">
+      <p>© {year} {SITE.name}. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>

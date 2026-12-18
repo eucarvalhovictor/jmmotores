@@ -1,0 +1,106 @@
+---
+import { CONTACT } from '../config';
+import Icon from './Icon.astro';
+
+type Props = { idPrefix?: string; heading?: string };
+const { idPrefix = 'orc', heading = 'Peça um orçamento rápido' } = Astro.props as Props;
+---
+
+<form
+  id={`${idPrefix}-form`}
+  class="bg-white rounded-lg shadow-card border border-aco-200 p-6 sm:p-8"
+  data-reveal
+  novalidate={false}
+>
+  <h3 class="fs-h3">{heading}</h3>
+  <p class="mt-2 text-texto-suave text-[15px]">
+    Preencha e envie — montamos a mensagem e abrimos o seu WhatsApp com tudo pronto para a JM responder.
+  </p>
+
+  <div class="grid gap-5 sm:grid-cols-2 mt-6">
+    <div class="field">
+      <label for={`${idPrefix}-empresa`}>Empresa *</label>
+      <input id={`${idPrefix}-empresa`} name="empresa" type="text" autocomplete="organization" required placeholder="Nome da empresa" />
+    </div>
+    <div class="field">
+      <label for={`${idPrefix}-nome`}>Seu nome *</label>
+      <input id={`${idPrefix}-nome`} name="nome" type="text" autocomplete="name" required placeholder="Nome e sobrenome" />
+    </div>
+    <div class="field">
+      <label for={`${idPrefix}-telefone`}>Telefone / WhatsApp *</label>
+      <input id={`${idPrefix}-telefone`} name="telefone" type="tel" autocomplete="tel" required placeholder="(14) 99999-9999" />
+    </div>
+    <div class="field">
+      <label for={`${idPrefix}-cidade`}>Cidade *</label>
+      <input id={`${idPrefix}-cidade`} name="cidade" type="text" autocomplete="address-level2" required placeholder="Ex.: Marília/SP" />
+    </div>
+    <div class="field">
+      <label for={`${idPrefix}-equipamento`}>Tipo de equipamento *</label>
+      <select id={`${idPrefix}-equipamento`} name="equipamento" required>
+        <option value="">Selecione…</option>
+        <option>Motor elétrico</option>
+        <option>Motobomba</option>
+        <option>Motor de saneamento básico</option>
+        <option>Bomba em geral</option>
+        <option>Outro equipamento</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for={`${idPrefix}-potencia`}>Potência (CV) <span class="font-normal text-texto-suave">(se souber)</span></label>
+      <input id={`${idPrefix}-potencia`} name="potencia" type="text" inputmode="numeric" placeholder="Ex.: 5 CV" />
+    </div>
+    <div class="field sm:col-span-2">
+      <label for={`${idPrefix}-descricao`}>Descrição do problema *</label>
+      <textarea
+        id={`${idPrefix}-descricao`}
+        name="descricao"
+        required
+        placeholder="O que aconteceu com o equipamento? Há ruído, aquecimento, vazamento ou cheiro de queimado?"
+      ></textarea>
+    </div>
+  </div>
+
+  <p id={`${idPrefix}-erro`} class="hidden mt-4 text-sm font-medium text-erro" role="alert"></p>
+
+  <button type="submit" class="btn btn-whatsapp btn-block mt-6">
+    <Icon name="whatsapp" size={20} /> Enviar pedido pelo WhatsApp
+  </button>
+  <p class="mt-3 text-center text-sm text-texto-suave">
+    Ou ligue direto: <a class="mono font-medium text-azul-industrial hover:underline" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+  </p>
+</form>
+
+<script define:vars={{ prefix: idPrefix, whatsappNumber: CONTACT.whatsappNumber }}>
+  (function () {
+    var form = document.getElementById(prefix + '-form');
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var data = new FormData(form);
+      var get = function (k) { return String(data.get(k) || '').trim(); };
+      var required = ['empresa', 'nome', 'telefone', 'cidade', 'equipamento', 'descricao'];
+      var missing = required.filter(function (k) { return !get(k); });
+      var erro = document.getElementById(prefix + '-erro');
+      if (missing.length) {
+        erro.textContent = 'Preencha os campos obrigatórios (' + missing.join(', ') + ') para enviar o pedido.';
+        erro.classList.remove('hidden');
+        var first = form.querySelector('[name="' + missing[0] + '"]');
+        if (first) first.focus();
+        return;
+      }
+      erro.classList.add('hidden');
+      var lines = [
+        '*Pedido de orçamento — site JM Motores*',
+        'Empresa: ' + get('empresa'),
+        'Nome: ' + get('nome'),
+        'Telefone: ' + get('telefone'),
+        'Cidade: ' + get('cidade'),
+        'Equipamento: ' + get('equipamento'),
+      ];
+      if (get('potencia')) lines.push('Potência: ' + get('potencia'));
+      lines.push('Problema: ' + get('descricao'));
+      var url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+    });
+  })();
+</script>

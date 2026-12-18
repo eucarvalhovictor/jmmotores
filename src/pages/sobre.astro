@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { ADDRESS_LINE, CONTACT, MAPS_URL, MESSAGES, waLink } from '../config';
+
+const description =
+  'A JM Motores Elétricos, fundada em 2012 em Marília/SP, é especializada em manutenção preventiva e corretiva e rebobinamento de motores elétricos e motobombas, com certificação WEG e medição calibrada RBC.';
+
+const structure = [
+  { icon: 'flame', title: 'Estufa automatizada', text: 'Temperatura controlada na secagem após a impregnação do enrolamento.' },
+  { icon: 'droplet', title: 'Impregnação por imersão', text: 'Processo aplicado para maior durabilidade do enrolamento rebobinado.' },
+  { icon: 'spray', title: 'Cabine de pintura', text: 'Acabamento das carcaças após a recuperação mecânica.' },
+  { icon: 'ruler', title: 'Medição calibrada RBC', text: 'Instrumentos de medição com calibragem RBC nos diagnósticos e ensaios.' },
+  { icon: 'gear', title: 'Peças de reposição originais', text: 'Partes e peças originais na recuperação e reposição mecânica.' },
+  { icon: 'report', title: 'Relatório técnico fotográfico', text: 'Registro fotográfico dos serviços, com Sistema de Gestão Integrada.' },
+];
+---
+
+<BaseLayout
+  title="Sobre a JM Motores Elétricos | Marília/SP desde 2012"
+  description={description}
+  path="/sobre"
+  localBusiness
+>
+  <section class="tech-bg on-dark" aria-labelledby="sobre-title">
+    <div class="container-x py-14 lg:py-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
+      <div data-reveal>
+        <h1 id="sobre-title" class="fs-hero" style="font-size:clamp(2.4rem,6vw,4rem)">
+          Engenharia de manutenção, desde 2012
+        </h1>
+        <p class="mt-5 text-lg text-aco-200 max-w-xl">
+          Fundada em 09/2012 em Marília/SP, a JM Motores Elétricos é especializada em
+          manutenção preventiva e corretiva — e na comercialização — de motores elétricos
+          e equipamentos motobombas.
+        </p>
+      </div>
+      <img
+        src="/fotos/fachada.webp"
+        alt="Entrada da JM Motores Elétricos em Marília/SP, com painel das marcas Hercules, Voges, Nova e WEG e motores em exposição"
+        width="900"
+        height="623"
+        loading="lazy"
+        class="hidden lg:block w-full rounded-lg shadow-card-hover"
+      />
+    </div>
+  </section>
+
+  <!-- História -->
+  <section class="section bg-white" aria-labelledby="historia-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12 items-start">
+      <div data-reveal>
+        <h2 id="historia-title" class="fs-h2">Qualificação técnica como método</h2>
+        <div class="mt-5 space-y-4 text-texto-suave">
+          <p>
+            A JM acredita que a qualificação dos colaboradores faz o trabalho ser realizado
+            com agilidade e excelência — e que a melhoria contínua dos processos assegura o
+            atendimento aos objetivos e a satisfação dos clientes.
+          </p>
+          <p>
+            A direção técnica atua no mercado de motores elétricos desde 2002. Todos os
+            processos são controlados e monitorados pelo Sistema de Gestão Integrada,
+            integrado à gestão da empresa.
+          </p>
+        </div>
+      </div>
+
+      <dl class="card p-7" data-reveal aria-label="Ficha técnica da empresa">
+        <dt class="font-display uppercase tracking-wide text-grafite-900 text-xl font-bold mb-3">Ficha da empresa</dt>
+        <div class="spec-row"><dt>Razão social</dt><dd>JM Motores Elétricos</dd></div>
+        <div class="spec-row"><dt>Fundação</dt><dd>09/2012</dd></div>
+        <div class="spec-row"><dt>Sede</dt><dd>Marília/SP</dd></div>
+        <div class="spec-row"><dt>Endereço</dt><dd>{ADDRESS_LINE}</dd></div>
+        <div class="spec-row"><dt>Telefone</dt><dd>{CONTACT.phoneDisplay}</dd></div>
+        <div class="spec-row" style="border-bottom:none"><dt>Certificação</dt><dd>WEG</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Missão / Visão / Valores (conteúdo do site atual) -->
+  <section class="section bg-aco-100" aria-labelledby="mv-title">
+    <div class="container-x">
+      <h2 id="mv-title" class="fs-h2" data-reveal>Valores que viram processo</h2>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <article class="card p-7" data-reveal>
+          <h3 class="fs-h3">Missão</h3>
+          <p class="mt-3 text-texto-suave">
+            Comercializar e prestar serviços de reparo e revisão em motores elétricos e
+            motobombas, com profissionais qualificados, visando a satisfação de clientes,
+            fornecedores e colaboradores.
+          </p>
+        </article>
+        <article class="card p-7" data-reveal>
+          <h3 class="fs-h3">Visão</h3>
+          <p class="mt-3 text-texto-suave">
+            Ser uma empresa referencial em prestação de serviços em motores elétricos e
+            motobombas, buscando sempre a satisfação de clientes, fornecedores e colaboradores.
+          </p>
+        </article>
+        <article class="card p-7" data-reveal>
+          <h3 class="fs-h3">Valores e política de qualidade</h3>
+          <p class="mt-3 text-texto-suave">
+            Qualidade, ética e transparência — sustentadas por capacitação técnica contínua
+            e melhoria contínua dos processos (Sistema de Gestão Integrada).
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estrutura -->
+  <section class="section bg-white" aria-labelledby="estrutura-title">
+    <div class="container-x">
+      <div class="max-w-2xl" data-reveal>
+        <h2 id="estrutura-title" class="fs-h2">A oficina por dentro</h2>
+        <p class="mt-4 text-texto-suave">
+          Estrutura própria para rebobinamento multimarcas, manutenção preventiva e
+          corretiva em motores e motobombas — seguindo as especificações técnicas dos fabricantes.
+        </p>
+      </div>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mt-10">
+        {structure.map((item) => (
+          <li class="card p-6" data-reveal>
+            <span class="grid place-items-center w-12 h-12 rounded-md bg-azul-industrial text-white" aria-hidden="true">
+              <Icon name={item.icon} size={24} />
+            </span>
+            <h3 class="fs-h3 mt-4" style="font-size:1.25rem">{item.title}</h3>
+            <p class="mt-2 text-[15px] text-texto-suave">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="grid md:grid-cols-2 gap-5 mt-6">
+        <img
+          src="/fotos/servicos-motores.webp"
+          alt="Técnicos rebobinando um motor elétrico na bancada da JM Motores"
+          width="900"
+          height="675"
+          loading="lazy"
+          class="w-full rounded-lg shadow-card"
+        />
+        <img
+          src="/fotos/servicos-4.webp"
+          alt="Motobomba sendo pintada na cabine de pintura da oficina"
+          width="800"
+          height="634"
+          loading="lazy"
+          class="w-full rounded-lg shadow-card"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificações -->
+  <section class="section tech-bg on-dark" aria-labelledby="cert-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12 items-center">
+      <div data-reveal>
+        <h2 id="cert-title" class="fs-h2">Credibilidade que se comprova</h2>
+        <ul class="mt-6 space-y-3.5">
+          {[
+            'Certificação WEG — assistência técnica com certificados exibidos pela empresa',
+            'Instrumentos de medição com calibragem RBC',
+            'Peças de reposição originais',
+            'Sistema de Gestão Integrada em todos os processos de manutenção',
+          ].map((item) => (
+            <li class="flex gap-3 text-aco-200">
+              <Icon name="shield" size={20} class="text-cobre-claro shrink-0 mt-1" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="grid grid-cols-2 gap-4 mt-8">
+          <img
+            src="/fotos/certificado-weg-2017.webp"
+            alt="Certificado WEG de assistência técnica da JM Motores"
+            width="1200"
+            height="865"
+            loading="lazy"
+            class="w-full rounded-md border border-white/20"
+          />
+          <img
+            src="/fotos/certificado-weg-2017-2.webp"
+            alt="Certificado WEG de assistência técnica da JM Motores"
+            width="1200"
+            height="865"
+            loading="lazy"
+            class="w-full rounded-md border border-white/20"
+          />
+        </div>
+      </div>
+      <div class="card p-7" data-reveal>
+        <h3 class="fs-h3">Visite a JM</h3>
+        <p class="mt-3 text-texto-suave">{ADDRESS_LINE}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={MAPS_URL} target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            <Icon name="mapPin" size={17} /> Como chegar
+          </a>
+          <a href={waLink(MESSAGES.geral)} target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            <Icon name="whatsapp" size={17} /> Falar com a JM
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

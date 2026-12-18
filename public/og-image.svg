@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#11161C"/>
+  <rect width="1200" height="8" fill="#FF671B"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.06">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M100 0V630M200 0V630M300 0V630M400 0V630M500 0V630M600 0V630M700 0V630M800 0V630M900 0V630M1000 0V630M1100 0V630"/>
+  </g>
+  <rect x="90" y="150" width="92" height="92" rx="12" fill="#FF671B"/>
+  <text x="136" y="212" font-family="Arial Narrow, Arial, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF" text-anchor="middle">JM</text>
+  <text x="215" y="195" font-family="Arial Narrow, Arial, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">JM MOTORES ELÉTRICOS</text>
+  <text x="215" y="230" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#9AA7B4">MARÍLIA · SP · DESDE 2012</text>
+  <text x="90" y="350" font-family="Arial Narrow, Arial, sans-serif" font-size="72" font-weight="700" fill="#FFFFFF">Sua linha não pode parar.</text>
+  <text x="90" y="430" font-family="Arial Narrow, Arial, sans-serif" font-size="72" font-weight="700" fill="#FF671B">Seus motores também não.</text>
+  <text x="90" y="505" font-family="Arial, sans-serif" font-size="28" fill="#DDE3E9">Rebobinamento e manutenção preventiva e corretiva</text>
+  <text x="90" y="560" font-family="Arial, sans-serif" font-size="24" fill="#9AA7B4">Motores elétricos · Motobombas · Saneamento básico</text>
+</svg>

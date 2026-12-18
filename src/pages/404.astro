@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, MESSAGES, waLink } from '../config';
+---
+
+<BaseLayout
+  title="Página não encontrada | JM Motores Elétricos"
+  description="A página que você procurava não existe. Volte ao início ou fale com a JM Motores pelo WhatsApp."
+  path="/404"
+>
+  <section class="tech-bg on-dark" aria-labelledby="erro-title">
+    <div class="container-x py-24 text-center max-w-2xl mx-auto">
+      <p class="mono text-cobre-claro tracking-widest" aria-hidden="true">ERRO 404</p>
+      <h1 id="erro-title" class="fs-hero" style="font-size:clamp(2.4rem,7vw,4.5rem)">
+        Esta página parou.<br />A sua linha, não precisa.
+      </h1>
+      <p class="mt-5 text-aco-200">
+        O endereço acessado não existe. Volte para a página inicial ou fale direto com a gente.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn btn-primary">Voltar ao início</a>
+        <a href={waLink(MESSAGES.geral)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <Icon name="whatsapp" size={19} /> Pedir orçamento
+        </a>
+        <a href={CONTACT.phoneHref} class="btn btn-outline-light">
+          <Icon name="phone" size={18} /> <span class="mono">{CONTACT.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

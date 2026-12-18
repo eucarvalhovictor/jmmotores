@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import AreaMap from '../components/AreaMap.astro';
+import { CONTACT, MESSAGES, waLink } from '../config';
+
+const description =
+  'A JM Motores Elétricos fica em Marília/SP (Av. República, 3736). Consulte o atendimento na sua cidade pelo WhatsApp ou telefone (14) 3316-5302.';
+---
+
+<BaseLayout
+  title="Área de Atendimento | JM Motores — Marília/SP"
+  description={description}
+  path="/area-de-atendimento"
+>
+  <section class="tech-bg on-dark" aria-labelledby="area-title">
+    <div class="container-x py-14 lg:py-24 max-w-3xl">
+      <h1 id="area-title" class="fs-hero" style="font-size:clamp(2.4rem,6vw,3.8rem)" data-reveal>
+        Área de atendimento
+      </h1>
+      <p class="mt-5 text-lg text-aco-200" data-reveal>
+        A JM fica em Marília/SP e atende motores elétricos e motobombas da região.
+        Para confirmar o atendimento na sua cidade, fale com a gente.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-aco-50" aria-labelledby="mapa-title">
+    <div class="container-x">
+      <h2 id="mapa-title" class="sr-only">Mapa esquemático da região de Marília/SP</h2>
+      <AreaMap />
+    </div>
+  </section>
+
+  <section class="section bg-white" aria-labelledby="como-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12 items-start">
+      <div data-reveal>
+        <h2 id="como-title" class="fs-h2">Como funciona</h2>
+        <p class="mt-4 text-texto-suave">
+          Envie os dados do equipamento pelo WhatsApp — modelo, potência e o que aconteceu.
+          Com essas informações, a JM orienta o atendimento na sua cidade.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={waLink(MESSAGES.consultaCidade)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <Icon name="whatsapp" size={19} /> Consultar minha cidade
+          </a>
+          <a href={CONTACT.phoneHref} class="btn btn-outline">
+            <Icon name="phone" size={18} /> <span class="mono">{CONTACT.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+      <ul class="space-y-4" data-reveal>
+        {[
+          { icon: 'mapPin', title: 'Sede em Marília/SP', text: 'Av. República, 3736 – Núcleo Hab. Castelo Branco, Marília/SP, CEP 17511-000.' },
+          { icon: 'factory', title: 'Estrutura própria', text: 'Estufa automatizada, impregnação por imersão e cabine de pintura na oficina.' },
+          { icon: 'clock', title: 'Resposta pelo WhatsApp', text: 'Envie a foto da placa do motor e a descrição do problema para avaliarmos o seu caso.' },
+        ].map((item) => (
+          <li class="card p-5 flex gap-4 items-start">
+            <span class="grid place-items-center w-12 h-12 rounded-md bg-grafite-700 text-cobre-claro shrink-0" aria-hidden="true">
+              <Icon name={item.icon} size={24} />
+            </span>
+            <span>
+              <span class="block font-semibold text-grafite-900">{item.title}</span>
+              <span class="block text-texto-suave text-[15px] mt-1">{item.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

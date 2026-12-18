@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import { CONTACT, MESSAGES, waLink } from '../config';
+
+const description =
+  'Contrato de manutenção programada preventiva e corretiva de motores elétricos em Marília/SP: serviços conforme os fabricantes, peças originais, medição calibrada RBC e relatórios técnicos.';
+
+const faq = [
+  {
+    q: 'A JM trabalha com contrato de manutenção?',
+    a: 'Sim. A JM atua com contrato de manutenção programada preventiva e corretiva de motores elétricos.',
+  },
+  {
+    q: 'Como a manutenção é executada?',
+    a: 'De acordo com as especificações técnicas dos fabricantes, utilizando peças de reposição originais e sistemas de medição com calibragem RBC.',
+  },
+  {
+    q: 'Recebo relatório das manutenções?',
+    a: 'Sim. A JM trabalha com relatórios técnicos e utiliza o Sistema de Gestão Integrada em todos os processos de manutenção.',
+  },
+  {
+    q: 'Como contrato a manutenção programada?',
+    a: 'Chame no WhatsApp ou ligue (14) 3316-5302 e informe os motores da sua empresa. A JM orienta os próximos passos.',
+  },
+];
+---
+
+<BaseLayout
+  title="Manutenção Programada em Contrato | JM Motores — Marília/SP"
+  description={description}
+  path="/planos-de-manutencao"
+  faqJsonLd={faq}
+>
+  <section class="tech-bg on-dark" aria-labelledby="planos-title">
+    <div class="container-x py-14 lg:py-24 max-w-3xl">
+      <h1 id="planos-title" class="fs-hero" style="font-size:clamp(2.4rem,6vw,3.8rem)" data-reveal>
+        Manutenção programada em contrato
+      </h1>
+      <p class="mt-5 text-lg text-aco-200" data-reveal>
+        A JM atua com contrato de manutenção programada preventiva e corretiva de motores
+        elétricos — para a manutenção sair da emergência e entrar na agenda da sua empresa.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+        <a href={waLink(MESSAGES.contrato)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <Icon name="whatsapp" size={20} /> Falar sobre o contrato
+        </a>
+        <a href={CONTACT.phoneHref} class="btn btn-outline-light">
+          <Icon name="phone" size={18} /> <span class="mono">{CONTACT.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" aria-labelledby="como-funciona-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12 items-start">
+      <div data-reveal>
+        <h2 id="como-funciona-title" class="fs-h2">Como a JM executa</h2>
+        <p class="mt-5 text-texto-suave">
+          Os serviços de manutenção são realizados de acordo com as especificações técnicas
+          dos fabricantes, utilizando peças de reposição originais e sistemas de medição com
+          calibragem RBC.
+        </p>
+        <p class="mt-4 text-texto-suave">
+          A JM trabalha com relatórios técnicos e utiliza o Sistema de Gestão Integrada em
+          todos os processos de manutenção, garantindo a segurança, a qualidade e a
+          confiabilidade dos serviços.
+        </p>
+        <img
+          src="/fotos/servicos-motores.webp"
+          alt="Técnicos da JM Motores trabalhando em um motor elétrico na bancada da oficina"
+          width="900"
+          height="675"
+          loading="lazy"
+          class="mt-8 w-full rounded-lg shadow-card"
+        />
+      </div>
+
+      <ul class="space-y-4" data-reveal>
+        {[
+          {
+            icon: 'report',
+            title: 'Contrato de manutenção programada',
+            text: 'Manutenção programada preventiva e corretiva de motores elétricos, conforme como a JM já atua no mercado.',
+          },
+          {
+            icon: 'ruler',
+            title: 'Medição calibrada RBC',
+            text: 'Instrumentos de medição com calibragem RBC nos processos de manutenção.',
+          },
+          {
+            icon: 'gear',
+            title: 'Peças originais',
+            text: 'Peças de reposição originais e recuperação mecânica com partes originais.',
+          },
+          {
+            icon: 'shield',
+            title: 'Sistema de Gestão Integrada',
+            text: 'Todos os processos controlados e monitorados pelo Sistema de Gestão Integrada, integrado à gestão da empresa.',
+          },
+        ].map((item) => (
+          <li class="card p-6 flex gap-4 items-start">
+            <span class="grid place-items-center w-12 h-12 rounded-md bg-azul-industrial text-white shrink-0" aria-hidden="true">
+              <Icon name={item.icon} size={24} />
+            </span>
+            <span>
+              <span class="block font-semibold text-grafite-900">{item.title}</span>
+              <span class="block text-texto-suave text-[15px] mt-1">{item.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-aco-100" aria-labelledby="contratar-title">
+    <div class="container-x max-w-3xl text-center">
+      <h2 id="contratar-title" class="fs-h2">Vamos montar o contrato para a sua empresa?</h2>
+      <p class="mt-4 text-texto-suave">
+        Conte quais motores elétricos precisam de manutenção programada. A JM orienta os
+        próximos passos pelo WhatsApp.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href={waLink(MESSAGES.contrato)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <Icon name="whatsapp" size={20} /> Falar sobre o contrato
+        </a>
+        <a href="/servicos/manutencao-preventiva" class="btn btn-outline">
+          Ver manutenção preventiva <Icon name="arrowRight" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" aria-labelledby="planos-faq-title">
+    <div class="container-x max-w-3xl">
+      <h2 id="planos-faq-title" class="fs-h2" data-reveal>Perguntas sobre o contrato</h2>
+      <div class="mt-8"><Faq items={faq} /></div>
+    </div>
+  </section>
+</BaseLayout>

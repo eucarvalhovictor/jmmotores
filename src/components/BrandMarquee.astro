@@ -1,0 +1,35 @@
+---
+/**
+ * Tarja fixa "Assistência Técnica" — título no padrão das demais seções,
+ * centralizado, com as logos das marcas atendidas abaixo.
+ * Marcas extraídas do site atual: Hercules, Voges, Nova e WEG.
+ */
+const brands = [
+  { src: '/marcas/logo-hercules.webp', alt: 'Hercules Motores Elétricos', w: 305, h: 72 },
+  { src: '/marcas/logo-vogues.webp', alt: 'Voges Motores', w: 233, h: 71 },
+  { src: '/marcas/logo-nova.webp', alt: 'Nova', w: 233, h: 71 },
+  { src: '/marcas/logo-weg.webp', alt: 'WEG', w: 127, h: 72 },
+];
+---
+
+<section class="bg-white border-y border-aco-200" aria-labelledby="assistencia-tecnica-title">
+  <div class="container-x py-10 text-center">
+    <h2 id="assistencia-tecnica-title" class="fs-h2">Assistência Técnica</h2>
+    <ul class="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14" aria-label="Marcas atendidas">
+      {
+        brands.map((b) => (
+          <li>
+            <img
+              src={b.src}
+              alt={b.alt}
+              width={b.w}
+              height={b.h}
+              loading="lazy"
+              class="h-9 w-auto sm:h-11"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

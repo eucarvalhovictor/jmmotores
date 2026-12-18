@@ -1,0 +1,161 @@
+---
+import { CONTACT, MESSAGES, SITE, waLink } from '../config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/global.css';
+
+type Props = {
+  title: string;
+  description: string;
+  path?: string;
+  /** incluir JSON-LD LocalBusiness */
+  localBusiness?: boolean;
+  faqJsonLd?: { q: string; a: string }[];
+};
+
+const {
+  title,
+  description,
+  path = '/',
+  localBusiness = false,
+  faqJsonLd,
+} = Astro.props as Props;
+
+const canonical = new URL(path, SITE.url).toString();
+
+const localBusinessLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE.name,
+  url: SITE.url,
+  telephone: '+55-14-3316-5302',
+  email: CONTACT.email,
+  foundingDate: '2012',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${CONTACT.address.street} – ${CONTACT.address.district}`,
+    addressLocality: CONTACT.address.city,
+    addressRegion: CONTACT.address.state,
+    postalCode: CONTACT.address.zip,
+    addressCountry: 'BR',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: CONTACT.geo.lat, longitude: CONTACT.geo.lng },
+  areaServed: 'Marília, SP',
+  makesOffer: [
+    'Rebobinamento de motores elétricos',
+    'Manutenção preventiva e corretiva',
+    'Troca de rolamento',
+    'Troca de selo mecânico',
+  ],
+};
+
+const faqLd = faqJsonLd
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqJsonLd.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.url}/og-image.svg`} />
+    <meta property="og:image:alt" content={`${SITE.name} — rebobinamento e manutenção de motores elétricos em Marília/SP`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    {localBusiness && <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} />}
+    {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+  </head>
+  <body>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Botão flutuante de WhatsApp (desktop) -->
+    <a
+      href={waLink(MESSAGES.geral)}
+      target="_blank"
+      rel="noopener"
+      aria-label="Pedir orçamento pelo WhatsApp"
+      class="hidden md:grid fixed bottom-6 right-6 z-50 w-14 h-14 place-items-center rounded-full bg-whatsapp text-[#0b2e1a] shadow-card-hover hover:scale-105 transition-transform"
+    >
+      <Icon name="whatsapp" size={28} />
+    </a>
+
+    <!-- Barra fixa mobile: ligar / WhatsApp -->
+    <div
+      class="mobile-action-bar fixed bottom-0 inset-x-0 z-50 md:hidden grid grid-cols-2 bg-grafite-900 border-t border-white/15"
+      role="navigation"
+      aria-label="Ações rápidas"
+    >
+      <a
+        href={CONTACT.phoneHref}
+        class="flex items-center justify-center gap-2 min-h-[56px] text-white font-semibold"
+      >
+        <Icon name="phone" size={20} class="text-cobre-claro" /> Ligar
+      </a>
+      <a
+        href={waLink(MESSAGES.geral)}
+        target="_blank"
+        rel="noopener"
+        class="flex items-center justify-center gap-2 min-h-[56px] bg-whatsapp text-[#0b2e1a] font-semibold"
+      >
+        <Icon name="whatsapp" size={20} /> WhatsApp
+      </a>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach(function (el) { el.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

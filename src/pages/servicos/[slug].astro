@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { CONTACT, waLink } from '../../config';
+import { SERVICES, getService } from '../../data/services';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const related = SERVICES.filter((s) => s.slug !== service.slug);
+
+const description = `${service.heroTitle} em Marília/SP: ${service.benefit} Peça orçamento pelo WhatsApp.`;
+---
+
+<BaseLayout
+  title={`${service.heroTitle} | JM Motores Elétricos — Marília/SP`}
+  description={description}
+  path={`/servicos/${service.slug}`}
+  faqJsonLd={service.faq}
+>
+  <!-- Hero do serviço -->
+  <section class="tech-bg on-dark" aria-labelledby="service-title">
+    <div class="container-x py-14 lg:py-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
+      <div data-reveal>
+        <nav aria-label="Breadcrumb" class="text-sm text-aco-400">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-cobre-claro">Início</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#servicos" class="hover:text-cobre-claro">Serviços</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-white">{service.name}</li>
+          </ol>
+        </nav>
+        <h1 id="service-title" class="fs-hero" style="font-size:clamp(2.4rem,6vw,4rem)">
+          {service.heroTitle}
+        </h1>
+        <p class="mt-5 text-lg text-aco-200 max-w-xl">{service.heroSub}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={waLink(service.waMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <Icon name="whatsapp" size={20} /> Pedir orçamento deste serviço
+          </a>
+          <a href={CONTACT.phoneHref} class="btn btn-outline-light">
+            <Icon name="phone" size={18} /> <span class="mono">{CONTACT.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+      <img
+        src={service.foto}
+        alt={service.fotoAlt}
+        width={service.fotoW}
+        height={service.fotoH}
+        loading="lazy"
+        class="hidden lg:block w-full rounded-lg shadow-card-hover"
+      />
+    </div>
+  </section>
+
+  <!-- Sinais -->
+  <section class="section bg-white" aria-labelledby="sinais-title">
+    <div class="container-x grid lg:grid-cols-2 gap-12 items-start">
+      <div data-reveal>
+        <h2 id="sinais-title" class="fs-h2">{service.sinaisTitle}</h2>
+        {service.sinaisNota && <p class="mt-4 text-texto-suave">{service.sinaisNota}</p>}
+        {service.ficha && (
+          <dl class="mt-8 bg-aco-50 border border-aco-200 rounded-lg p-6">
+            <dt class="font-display uppercase tracking-wide text-grafite-900 text-lg font-bold mb-2">
+              Ficha técnica do serviço
+            </dt>
+            {service.ficha.map(([label, value]) => (
+              <div class="spec-row">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+      <ul class="space-y-3.5" data-reveal>
+        {service.sinais.map((sinal) => (
+          <li class="card p-5 flex gap-3.5 items-start">
+            <span class="grid place-items-center w-10 h-10 rounded bg-alerta/20 text-cobre shrink-0" aria-hidden="true">
+              <Icon name="alert" size={20} />
+            </span>
+            <span class="font-medium text-grafite-900 pt-1.5">{sinal}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- O que está incluído + etapas -->
+  <section class="section bg-aco-50" aria-labelledby="incluido-title">
+    <div class="container-x grid lg:grid-cols-[1fr_1.15fr] gap-12 items-start">
+      <div data-reveal>
+        <h2 id="incluido-title" class="fs-h2">Escopo transparente, antes de começar</h2>
+        <ul class="mt-6 space-y-3">
+          {service.includes.map((item) => (
+            <li class="flex gap-2.5">
+              <Icon name="check" size={19} class="text-cobre shrink-0 mt-1" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h3 class="fs-h3 mt-10">Equipamentos atendidos</h3>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {service.equipamentos.map((eq) => (
+            <li class="mono text-[13px] bg-white border border-aco-200 rounded px-3 py-1.5">{eq}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <h2 class="fs-h2" style="font-size:2rem">{service.passosTitle}</h2>
+        <ol class="mt-8 space-y-0 list-none">
+          {service.passos.map((passo, i) => (
+            <li class="relative pl-14 pb-8 last:pb-0">
+              {i < service.passos.length - 1 && (
+                <span class="absolute left-[19px] top-11 bottom-0 w-0.5 bg-aco-200" aria-hidden="true" />
+              )}
+              <span class="timeline-num" style="position:absolute">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="font-semibold text-grafite-900 text-lg">{passo.title}</h3>
+              <p class="mt-1.5 text-texto-suave">{passo.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opcionais (rebobinamento) -->
+  {service.opcionais && (
+    <section class="section bg-white" aria-labelledby="opcionais-title">
+      <div class="container-x">
+        <div class="max-w-2xl" data-reveal>
+          <h2 id="opcionais-title" class="fs-h2">Proteção extra para aplicações severas</h2>
+          <p class="mt-4 text-texto-suave">
+            Itens que podem ser aplicados ao motor durante o rebobinamento, conforme a aplicação.
+          </p>
+        </div>
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 mt-10" data-reveal>
+          {service.opcionais.map((opt) => (
+            <li class="card p-5">
+              <h3 class="font-semibold text-grafite-900">{opt.title}</h3>
+              <p class="mt-2 text-sm text-texto-suave">{opt.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Benefícios -->
+  <section class="section tech-bg on-dark" aria-labelledby="beneficios-title">
+    <div class="container-x">
+      <div class="max-w-2xl" data-reveal>
+        <h2 id="beneficios-title" class="fs-h2">Benefícios para a sua produção</h2>
+      </div>
+      <ul class="grid gap-6 md:grid-cols-3 mt-10">
+        {service.beneficios.map((b) => (
+          <li class="card p-6" data-reveal>
+            <h3 class="fs-h3" style="font-size:1.375rem">{b.title}</h3>
+            <p class="mt-2.5 text-texto-suave">{b.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Mini-FAQ -->
+  <section class="section bg-white" aria-labelledby="faq-title">
+    <div class="container-x max-w-3xl">
+      <h2 id="faq-title" class="fs-h2" data-reveal>Perguntas sobre {service.name.toLowerCase()}</h2>
+      <div class="mt-8">
+        <Faq items={service.faq} />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="urgency" aria-label="Peça um orçamento">
+    <div class="container-x flex flex-wrap items-center gap-x-8 gap-y-4 py-8">
+      <div>
+        <h2 class="font-display text-3xl font-bold uppercase text-grafite-900">
+          Equipamento parado ou com sintoma?
+        </h2>
+        <p class="text-grafite-900/80 font-medium mt-1">
+          Quanto antes o diagnóstico, menor o reparo. Fale agora com a JM.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 sm:ml-auto">
+        <a href={waLink(service.waMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <Icon name="whatsapp" size={20} /> Pedir orçamento no WhatsApp
+        </a>
+        <a href={CONTACT.phoneHref} class="btn" style="background:var(--grafite-900);color:#fff">
+          <Icon name="phone" size={18} /> Ligar <span class="mono">{CONTACT.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Relacionados -->
+  <section class="section bg-aco-50" aria-labelledby="relacionados-title">
+    <div class="container-x">
+      <h2 id="relacionados-title" class="fs-h2" data-reveal>Serviços relacionados</h2>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        {related.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

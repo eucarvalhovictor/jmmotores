@@ -1,0 +1,136 @@
+---
+import { waLink } from '../config';
+import type { Service } from '../data/services';
+import Faq from './Faq.astro';
+import Icon from './Icon.astro';
+
+type Props = { service: Service; tone?: string };
+const { service, tone = 'bg-white' } = Astro.props as Props;
+---
+
+<section id={`servico-${service.slug}`} class={`section scroll-mt-24 ${tone}`} aria-labelledby={`servico-${service.slug}-title`}>
+  <div class="container-x">
+    <div class="flex flex-wrap items-start justify-between gap-6" data-reveal>
+      <div class="flex items-start gap-4 sm:gap-5 min-w-0">
+        <span class="grid h-14 w-14 shrink-0 place-items-center rounded-md bg-azul-industrial text-white sm:h-16 sm:w-16" aria-hidden="true">
+          <Icon name={service.icon} size={32} />
+        </span>
+        <div class="min-w-0">
+          <h3 id={`servico-${service.slug}-title`} class="fs-h2" style="font-size:clamp(1.7rem,3.4vw,2.4rem)">
+            {service.heroTitle}
+          </h3>
+          <p class="mt-2 max-w-2xl text-texto-suave">{service.heroSub}</p>
+        </div>
+      </div>
+      <a href={waLink(service.waMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp shrink-0">
+        <Icon name="whatsapp" size={19} /> Pedir orçamento
+      </a>
+    </div>
+
+    <img
+      src={service.foto}
+      alt={service.fotoAlt}
+      width={service.fotoW}
+      height={service.fotoH}
+      loading="lazy"
+      class="mt-8 w-full max-w-3xl rounded-lg shadow-card"
+      data-reveal
+    />
+
+    <div class="grid gap-10 lg:grid-cols-2 mt-10 items-start">
+      <div data-reveal>
+        <h4 class="font-display text-xl font-semibold text-grafite-900">{service.sinaisTitle}</h4>
+        {service.sinaisNota && <p class="mt-3 text-texto-suave">{service.sinaisNota}</p>}
+        <ul class="mt-5 space-y-3">
+          {service.sinais.map((sinal) => (
+            <li class="flex gap-3 rounded-md border border-aco-200 bg-white p-4 shadow-sm">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded bg-alerta/20 text-cobre" aria-hidden="true">
+                <Icon name="alert" size={18} />
+              </span>
+              <span class="pt-1 font-medium text-grafite-900">{sinal}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <h4 class="font-display text-xl font-semibold text-grafite-900">O que está incluído</h4>
+        <ul class="mt-4 space-y-2.5">
+          {service.includes.map((item) => (
+            <li class="flex gap-2.5">
+              <Icon name="check" size={18} class="mt-1 shrink-0 text-cobre" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <h4 class="mt-8 font-display text-xl font-semibold text-grafite-900">Equipamentos atendidos</h4>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {service.equipamentos.map((eq) => (
+            <li class="mono rounded border border-aco-200 bg-white px-3 py-1.5 text-[13px]">{eq}</li>
+          ))}
+        </ul>
+        {service.ficha && (
+          <dl class="mt-8 rounded-lg border border-aco-200 bg-white p-6 shadow-sm">
+            <dt class="mb-2 font-display text-lg font-semibold text-grafite-900">Ficha técnica do serviço</dt>
+            {service.ficha.map(([label, value]) => (
+              <div class="spec-row">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </div>
+
+    {
+      service.opcionais && (
+        <div class="mt-12" data-reveal>
+          <h4 class="font-display text-xl font-semibold text-grafite-900">Opcionais técnicos</h4>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {service.opcionais.map((opt) => (
+              <li class="rounded-md border border-aco-200 bg-white p-4 shadow-sm">
+                <h5 class="font-semibold text-grafite-900">{opt.title}</h5>
+                <p class="mt-1.5 text-sm text-texto-suave">{opt.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 items-start">
+      <div data-reveal>
+        <h4 class="font-display text-xl font-semibold text-grafite-900">{service.passosTitle}</h4>
+        <ol class="mt-6 list-none">
+          {service.passos.map((passo, i) => (
+            <li class="relative pb-7 pl-14 last:pb-0">
+              {i < service.passos.length - 1 && (
+                <span class="absolute bottom-0 left-[19px] top-11 w-0.5 bg-aco-200" aria-hidden="true" />
+              )}
+              <span class="timeline-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h5 class="font-semibold text-grafite-900">{passo.title}</h5>
+              <p class="mt-1 text-texto-suave">{passo.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div data-reveal>
+        <h4 class="font-display text-xl font-semibold text-grafite-900">Benefícios para a sua produção</h4>
+        <div class="mt-5 space-y-4">
+          {service.beneficios.map((b) => (
+            <div class="card p-5">
+              <h5 class="font-display text-lg font-semibold text-grafite-900">{b.title}</h5>
+              <p class="mt-1.5 text-texto-suave">{b.text}</p>
+            </div>
+          ))}
+        </div>
+        <h4 class="mt-10 font-display text-xl font-semibold text-grafite-900">Dúvidas frequentes</h4>
+        <div class="mt-4">
+          <Faq items={service.faq} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
