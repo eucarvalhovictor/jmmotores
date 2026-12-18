@@ -30,9 +30,9 @@ export default {
         erro: 'var(--erro)',
       },
       fontFamily: {
-        display: ['Archivo', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        display: ['Sora', '"Helvetica Neue"', 'Arial', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['Archivo', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        mono: ['Sora', '"Helvetica Neue"', 'Arial', 'sans-serif'],
       },
       maxWidth: {
         container: '1200px',

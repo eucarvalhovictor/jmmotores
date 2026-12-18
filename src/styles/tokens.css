@@ -1,10 +1,10 @@
 /* Design tokens — JM Motores Elétricos (fonte única de verdade visual) */
 :root {
-  /* Base industrial */
-  --grafite-900: #11161c;
-  --grafite-700: #1e2630;
-  --azul-industrial: #0e3c66;
-  --azul-claro: #1c5c99;
+  /* Base industrial (tons da referência, com o laranja da logo como acento) */
+  --grafite-900: #101517;
+  --grafite-700: #20272b;
+  --azul-industrial: #171d20;
+  --azul-claro: #ff671b;
 
   /* Acento: laranja da logo JM — o mesmo tom em toda a escala */
   --cobre: #ff671b;
@@ -12,12 +12,12 @@
   --cobre-escuro: #ff671b;
 
   /* Neutros frios */
-  --aco-50: #f7f9fa;
+  --aco-50: #f3f5f7;
   --aco-100: #eef1f4;
-  --aco-200: #dde3e9;
-  --aco-400: #9aa7b4;
-  --texto: #1b232c;
-  --texto-suave: #4a5764;
+  --aco-200: #e3e7ea;
+  --aco-400: #aeb8bd;
+  --texto: #1d2427;
+  --texto-suave: #5d676c;
   --branco: #ffffff;
 
   /* Funcionais */
@@ -38,14 +38,14 @@
   --fs-small: 0.875rem; /* 14px */
   --fs-eyebrow: 0.75rem; /* 12px */
 
-  /* Forma e profundidade */
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 14px;
-  --shadow-card: 0 6px 20px rgba(17, 22, 28, 0.1);
-  --shadow-hover: 0 12px 32px rgba(17, 22, 28, 0.16);
+  /* Forma e profundidade (raios grandes, sombras suaves) */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 28px;
+  --shadow-card: 0 18px 50px -20px rgba(16, 21, 23, 0.35);
+  --shadow-hover: 0 24px 60px -20px rgba(16, 21, 23, 0.45);
   --section-pad: 64px;
-  --container: 1200px;
+  --container: 1360px;
 }
 
 @media (min-width: 1024px) {

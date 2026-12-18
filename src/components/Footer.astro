@@ -6,7 +6,7 @@ import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-white text-texto-suave border-t border-aco-200">
+<footer class="bg-[#101517] text-[#C4CCD0] border-t border-white/10">
   <div class="container-x py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
     <div>
       <a href="/" class="inline-flex items-center" aria-label="JM Motores Elétricos — início">
@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
     </div>
 
     <nav aria-label="Serviços">
-      <h2 class="font-display text-grafite-900 text-lg font-semibold">Serviços</h2>
+      <h2 class="font-display text-white text-lg font-semibold">Serviços</h2>
       <ul class="mt-4 space-y-2.5 text-sm">
         {SERVICES.map((s) => (
           <li><a class="hover:text-cobre" href={`/servicos/${s.slug}`}>{s.name}</a></li>
@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
     </nav>
 
     <nav aria-label="Institucional">
-      <h2 class="font-display text-grafite-900 text-lg font-semibold">A empresa</h2>
+      <h2 class="font-display text-white text-lg font-semibold">A empresa</h2>
       <ul class="mt-4 space-y-2.5 text-sm">
         <li><a class="hover:text-cobre" href="/sobre">Sobre a JM</a></li>
         <li><a class="hover:text-cobre" href="/area-de-atendimento">Área de atendimento</a></li>
@@ -46,7 +46,7 @@ const year = new Date().getFullYear();
     </nav>
 
     <div>
-      <h2 class="font-display text-grafite-900 text-lg font-semibold">Contato</h2>
+      <h2 class="font-display text-white text-lg font-semibold">Contato</h2>
       <ul class="mt-4 space-y-3 text-sm">
         <li class="flex gap-2.5">
           <Icon name="mapPin" size={18} class="text-cobre shrink-0 mt-0.5" />
@@ -69,7 +69,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
-  <div class="border-t border-aco-200">
+  <div class="border-t border-white/10">
     <div class="container-x py-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-texto-suave">
       <p>© {year} {SITE.name}. Todos os direitos reservados.</p>
     </div>
