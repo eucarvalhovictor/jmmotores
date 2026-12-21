@@ -150,10 +150,35 @@ h3 {
 
 /* Linha do título do hero em gradiente laranja */
 .radiant {
-  background: linear-gradient(92deg, #ff671b 10%, #ffa25e 90%);
+  background: linear-gradient(92deg, #ff671b 10%, #ffa25e 55%, #ff671b 90%);
+  background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: glow-pan 9s linear infinite;
+}
+
+/* Títulos de seção com gradiente animado (padrão da referência) */
+.glow-da {
+  background: linear-gradient(90deg, var(--texto) 0%, #e85a12 45%, var(--texto) 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glow-pan 9s linear infinite;
+}
+.glow-da-dark {
+  background: linear-gradient(90deg, #fff 0%, #ff671b 40%, #ffa25e 55%, #fff 85%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glow-pan 9s linear infinite;
+}
+@keyframes glow-pan {
+  to {
+    background-position: 250% 0;
+  }
 }
 
 /* Botão flutuante de WhatsApp com pulso suave */
@@ -498,6 +523,11 @@ h3 {
     transform: none;
   }
   .wa-float {
+    animation: none;
+  }
+  .radiant,
+  .glow-da,
+  .glow-da-dark {
     animation: none;
   }
 }

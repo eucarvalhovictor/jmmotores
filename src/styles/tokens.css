@@ -45,7 +45,7 @@
   --shadow-card: 0 18px 50px -20px rgba(16, 21, 23, 0.35);
   --shadow-hover: 0 24px 60px -20px rgba(16, 21, 23, 0.45);
   --section-pad: 64px;
-  --container: 1360px;
+  --container: min(92vw, 1640px);
 }
 
 @media (min-width: 1024px) {

@@ -40,16 +40,16 @@ const isActive = (path: string) =>
             Serviços <Icon name="chevronDown" size={16} />
           </a>
           <ul
-            class="nav-dropdown-panel absolute left-0 top-full min-w-[280px] bg-white text-grafite-900 rounded-md shadow-card-hover border border-aco-200 py-2"
+            class="nav-dropdown-panel absolute left-0 top-full min-w-[300px] xl:left-1/2 xl:ml-[-380px] xl:w-[760px] bg-white text-grafite-900 rounded-[28px] shadow-card-hover border border-aco-200 p-3 xl:grid xl:grid-cols-2 xl:gap-1.5"
           >
             {
               SERVICES.map((s) => (
                 <li>
                   <a
                     href={`/servicos/${s.slug}`}
-                    class="flex items-start gap-3 px-4 py-2.5 hover:bg-aco-100"
+                    class="flex items-start gap-3 rounded-2xl px-3 py-3 hover:bg-aco-50"
                   >
-                    <Icon name={s.icon} size={20} class="text-cobre mt-0.5 shrink-0" />
+                    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-aco-100 text-cobre" aria-hidden="true"><Icon name={s.icon} size={22} /></span>
                     <span>
                       <span class="block font-semibold">{s.name}</span>
                       <span class="block text-sm text-texto-suave font-normal">
