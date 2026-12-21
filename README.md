@@ -52,7 +52,7 @@ public/
 
 - Fundada em 09/2012, Marília/SP; diretor técnico no mercado desde 2002
 - Telefone (14) 3316-5302 · contato@jmmotores.com.br
-- Av. República, 3736 – Núcleo Hab. Castelo Branco, Marília/SP, CEP 17511-000
+- R. Benedito Alves Delfino, 1260 - Distrito Industrial, Marília - SP, 17512-043
 - Manutenção preventiva e corretiva em motores elétricos e motobombas
 - Rebobinagem multimarcas; recuperação/reposição com peças originais
 - Materiais isolantes/cabos ≥ especificações de temperatura; opcionais

@@ -24,13 +24,14 @@ export const CONTACT = {
   whatsappNumber: '551433165302',
   email: 'contato@jmmotores.com.br',
   address: {
-    street: 'Av. República, 3736',
-    district: 'Núcleo Hab. Castelo Branco',
+    street: 'R. Benedito Alves Delfino, 1260',
+    district: 'Distrito Industrial',
     city: 'Marília',
     state: 'SP',
-    zip: '17511-000',
+    zip: '17512-043',
   },
-  geo: { lat: -22.1469, lng: -49.9633 },
+  // Coordenadas da rua no OpenStreetMap (R. Benedito Alves Delfino, CEP 17512-043).
+  geo: { lat: -22.1768, lng: -49.9672 },
 } as const;
 
 export const ADDRESS_LINE = `${CONTACT.address.street} – ${CONTACT.address.district}, ${CONTACT.address.city}/${CONTACT.address.state}, CEP ${CONTACT.address.zip}`;
@@ -61,5 +62,7 @@ export const MESSAGES = {
     'Olá! Gostaria de informações sobre contrato de manutenção programada para os motores da minha empresa.',
   consultaCidade:
     'Olá! Gostaria de saber sobre o atendimento da JM Motores na minha cidade.',
+  assistenciaTecnica:
+    'Olá JM Motores, procuro assistência técnica para motores/bombas e gostaria de mais informações',
 } as const;
 

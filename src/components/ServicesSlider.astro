@@ -1,0 +1,308 @@
+---
+import { SERVICES } from '../data/services';
+import Icon from './Icon.astro';
+
+const total = String(SERVICES.length).padStart(2, '0');
+---
+
+<div
+  class="relative"
+  data-services-slider
+  role="region"
+  aria-roledescription="carrossel"
+  aria-label="Fotos ilustrativas dos serviços da JM Motores"
+>
+  <div class="relative overflow-hidden rounded-[28px] shadow-card-hover">
+    <ul
+      class="slider-track relative flex snap-x snap-mandatory overflow-x-auto"
+      data-slider-track
+      tabindex="0"
+      aria-label="Slides dos serviços (navegue com as setas do teclado)"
+    >
+      {
+        SERVICES.map((service, i) => (
+          <li
+            class="w-full shrink-0 snap-start"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} de ${SERVICES.length}: ${service.name}`}
+          >
+            <figure class="relative h-[340px] sm:h-[400px] lg:h-[460px]">
+              <img
+                src={service.foto}
+                alt={service.fotoAlt}
+                width={service.fotoW}
+                height={service.fotoH}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                class="h-full w-full object-cover"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0f11]/95 via-[#0b0f11]/40 to-transparent"
+                aria-hidden="true"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-5 text-white sm:p-8">
+                <div class="max-w-xl">
+                  <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-cobre-claro">
+                    Serviço {String(i + 1).padStart(2, '0')} / {total}
+                  </p>
+                  <h3 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">{service.name}</h3>
+                  <p class="mt-2 hidden text-sm text-aco-200 sm:block">{service.benefit}</p>
+                </div>
+                <a href={`/servicos/${service.slug}`} class="btn btn-outline-light btn-sm shrink-0">
+                  Ver detalhes <Icon name="arrowRight" size={16} />
+                </a>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="absolute right-4 top-4 flex gap-2 sm:right-6 sm:top-6">
+      <button type="button" class="slider-btn" data-slider-prev aria-label="Slide anterior">
+        <Icon name="chevronRight" size={20} class="rotate-180" />
+      </button>
+      <button type="button" class="slider-btn" data-slider-next aria-label="Próximo slide">
+        <Icon name="chevronRight" size={20} />
+      </button>
+      <button
+        type="button"
+        class="slider-btn"
+        data-slider-toggle
+        data-playing="false"
+        aria-label="Retomar apresentação automática"
+        aria-pressed="true"
+      >
+        <Icon name="pause" size={18} class="icon-pause" />
+        <Icon name="play" size={18} class="icon-play" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-5 flex items-center justify-center gap-2.5" data-slider-dots>
+    {
+      SERVICES.map((service, i) => (
+        <button
+          type="button"
+          class="slider-dot"
+          data-slider-dot
+          aria-label={`Ir para o slide ${i + 1}: ${service.name}`}
+          aria-current={i === 0 ? 'true' : 'false'}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .slider-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .slider-track::-webkit-scrollbar {
+    display: none;
+  }
+  .slider-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(16, 21, 23, 0.55);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .slider-btn:hover {
+    background: rgba(16, 21, 23, 0.85);
+  }
+  .slider-btn:active {
+    transform: scale(0.96);
+  }
+  .slider-btn .icon-play {
+    display: none;
+  }
+  .slider-btn[data-playing='false'] .icon-pause {
+    display: none;
+  }
+  .slider-btn[data-playing='false'] .icon-play {
+    display: block;
+  }
+  .slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--aco-200);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .slider-dot:hover {
+    background: var(--aco-400);
+  }
+  .slider-dot[aria-current='true'] {
+    width: 32px;
+    background: var(--cobre);
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-services-slider]').forEach((root) => {
+    const track = root.querySelector('[data-slider-track]');
+    const slides = Array.from(track.children);
+    const dots = Array.from(root.querySelectorAll('[data-slider-dot]'));
+    const prevBtn = root.querySelector('[data-slider-prev]');
+    const nextBtn = root.querySelector('[data-slider-next]');
+    const toggleBtn = root.querySelector('[data-slider-toggle]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0;
+    let timer = null;
+    let paused = reduced;
+    let inView = false;
+    let hovering = false;
+    let focusWithin = false;
+
+    const syncDots = () => {
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    };
+
+    const setPlaying = () => {
+      const playing = timer !== null;
+      toggleBtn.setAttribute('data-playing', String(playing));
+      toggleBtn.setAttribute('aria-pressed', String(!playing));
+      toggleBtn.setAttribute(
+        'aria-label',
+        playing ? 'Pausar apresentação automática' : 'Retomar apresentação automática',
+      );
+    };
+
+    const stop = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+      setPlaying();
+    };
+
+    const start = () => {
+      if (paused || !inView || hovering || focusWithin || timer !== null || document.hidden) return;
+      timer = window.setInterval(() => goTo(index + 1), 6000);
+      setPlaying();
+    };
+
+    const restart = () => {
+      stop();
+      start();
+    };
+
+    const goTo = (i, smooth = true) => {
+      index = (i + slides.length) % slides.length;
+      track.scrollTo({
+        left: slides[index].offsetLeft,
+        behavior: smooth && !reduced ? 'smooth' : 'auto',
+      });
+      syncDots();
+    };
+
+    prevBtn.addEventListener('click', () => {
+      goTo(index - 1);
+      restart();
+    });
+    nextBtn.addEventListener('click', () => {
+      goTo(index + 1);
+      restart();
+    });
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        goTo(i);
+        restart();
+      }),
+    );
+    toggleBtn.addEventListener('click', () => {
+      paused = !paused;
+      if (paused) stop();
+      else start();
+    });
+
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(index - 1);
+        restart();
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(index + 1);
+        restart();
+      }
+    });
+
+    let raf = 0;
+    track.addEventListener(
+      'scroll',
+      () => {
+        window.cancelAnimationFrame(raf);
+        raf = window.requestAnimationFrame(() => {
+          const center = track.scrollLeft + track.clientWidth / 2;
+          let best = 0;
+          let bestDist = Infinity;
+          slides.forEach((slide, i) => {
+            const dist = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = i;
+            }
+          });
+          index = best;
+          syncDots();
+        });
+      },
+      { passive: true },
+    );
+
+    root.addEventListener('mouseenter', () => {
+      hovering = true;
+      stop();
+    });
+    root.addEventListener('mouseleave', () => {
+      hovering = false;
+      start();
+    });
+    root.addEventListener('focusin', () => {
+      focusWithin = true;
+      stop();
+    });
+    root.addEventListener('focusout', (event) => {
+      if (!root.contains(event.relatedTarget)) {
+        focusWithin = false;
+        start();
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView) start();
+            else stop();
+          });
+        },
+        { threshold: 0.25 },
+      );
+      io.observe(root);
+    } else {
+      inView = true;
+      start();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    if (reduced) toggleBtn.classList.add('hidden');
+    syncDots();
+    setPlaying();
+  });
+</script>
