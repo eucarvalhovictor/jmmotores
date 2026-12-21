@@ -193,11 +193,11 @@ const homeFaq = [
                     <li class="rounded-full border border-aco-200 bg-aco-50 px-2.5 py-1 text-[12px] font-medium text-texto-suave">{t}</li>
                   ))}
                 </ul>
-                <div class="mt-auto flex gap-2.5 pt-6">
-                  <a href={`/servicos/${service.slug}`} class="btn btn-outline btn-sm flex-1">
+                <div class="mt-auto grid gap-2 pt-6">
+                  <a href={`/servicos/${service.slug}`} class="btn btn-outline btn-sm w-full">
                     Ver detalhes <Icon name="arrowRight" size={16} />
                   </a>
-                  <a href={waLink(service.waMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm flex-1">
+                  <a href={waLink(service.waMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm w-full">
                     <Icon name="whatsapp" size={16} /> Orçamento
                   </a>
                 </div>

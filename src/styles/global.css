@@ -14,8 +14,6 @@ section[id] {
 }
 
 body {
-  /* espaço para o header fixo */
-  padding-top: 76px;
   background: var(--aco-50);
   color: var(--texto);
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
